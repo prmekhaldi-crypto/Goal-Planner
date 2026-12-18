@@ -4,7 +4,7 @@ Un planificateur d'objectifs avec un agent IA : tu donnes un objectif, l'agent l
 
 ## Stack
 
-- **Frontend** : React + Vite + Tailwind CSS (TypeScript prévu)
+- **Frontend** : React + TypeScript + Vite + Tailwind CSS, React Router, TanStack Query
 - **Backend** : Node.js + Express + TypeScript
 - **Base de données** : SQLite avec Drizzle ORM (migration possible vers PostgreSQL)
 - **Auth** : email + mot de passe (bcrypt), JWT dans un cookie httpOnly
@@ -38,6 +38,18 @@ npm run dev
 L'API tourne sur http://localhost:3001. Les migrations sont appliquées au démarrage.
 Après une modification de `src/db/schema.ts` : `npm run db:generate`.
 
+## Lancer le frontend
+
+Dans un second terminal, avec le backend déjà lancé :
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+L'application tourne sur http://localhost:5173. Vite redirige les appels `/api` vers le backend (port 3001), donc le cookie de session fonctionne sans configuration CORS particulière en développement.
+
 ## API
 
 Toutes les routes `goals` et `tasks` exigent d'être connecté, et chaque utilisateur ne voit que ses propres données.
@@ -60,6 +72,6 @@ Toutes les routes `goals` et `tasks` exigent d'être connecté, et chaque utilis
 ## Feuille de route
 
 - [x] Backend TypeScript : base de données, auth, CRUD objectifs et tâches
-- [ ] Frontend : login, liste d'objectifs, détail avec tâches (le squelette actuel n'est pas encore branché à l'auth)
+- [x] Frontend : inscription / connexion, liste d'objectifs, détail avec gestion complète des tâches
 - [ ] Agent IA : outils et chat, puis "Générer un plan" avec validation par l'utilisateur
 - [ ] Finitions et déploiement
