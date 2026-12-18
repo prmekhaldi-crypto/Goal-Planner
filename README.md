@@ -26,6 +26,11 @@ planner/
 
 Les routes REST et les outils de l'agent appelleront les mêmes fonctions de `services/`, donc aucune logique n'est dupliquée.
 
+## Prérequis
+
+- **Node.js 22 LTS** recommandé (minimum : 20.19). Avec une version plus ancienne, Vite ne démarre pas (`styleText` introuvable dans `node:util`).
+- Avec [nvm](https://github.com/nvm-sh/nvm) : `nvm install` puis `nvm use` à la racine du projet (le fichier `.nvmrc` indique la version).
+
 ## Lancer le backend
 
 ```bash
