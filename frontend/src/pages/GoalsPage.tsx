@@ -14,6 +14,7 @@ export function GoalsPage() {
   const queryClient = useQueryClient()
   const [title, setTitle] = useState('')
   const [deadline, setDeadline] = useState('')
+  const [showArchived, setShowArchived] = useState(false)
 
   const goalsQuery = useQuery({ queryKey: GOALS_KEY, queryFn: api.listGoals })
 
@@ -45,6 +46,8 @@ export function GoalsPage() {
   }
 
   const goals = goalsQuery.data
+  const archivedCount = goals?.filter((goal) => goal.status === 'archived').length ?? 0
+  const visibleGoals = goals?.filter((goal) => showArchived || goal.status !== 'archived')
 
   return (
     <div>
@@ -74,6 +77,15 @@ export function GoalsPage() {
 
       <ErrorMessage error={createGoal.error ?? deleteGoal.error ?? goalsQuery.error} />
 
+      {archivedCount > 0 && (
+        <button
+          onClick={() => setShowArchived((value) => !value)}
+          className="mt-4 text-sm text-slate-500 hover:text-slate-900"
+        >
+          {showArchived ? 'Masquer les archivés' : `Afficher les archivés (${archivedCount})`}
+        </button>
+      )}
+
       {goalsQuery.isPending && <p className="mt-8 text-center text-slate-500">Chargement…</p>}
 
       {goals && goals.length === 0 && (
@@ -82,9 +94,15 @@ export function GoalsPage() {
         </p>
       )}
 
-      {goals && goals.length > 0 && (
+      {goals && goals.length > 0 && visibleGoals?.length === 0 && (
+        <p className="mt-8 text-center text-slate-400">
+          Aucun objectif en cours : tous tes objectifs sont archivés.
+        </p>
+      )}
+
+      {visibleGoals && visibleGoals.length > 0 && (
         <ul className="mt-6 space-y-3">
-          {goals.map((goal) => (
+          {visibleGoals.map((goal) => (
             <li
               key={goal.id}
               className={`rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 ${
